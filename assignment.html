@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Page</title>
+</head>
+<body style="margin-left: 200px; margin-right: 200px;
+ font-family: sans-serif;font-size: medium;text-align: justify;">
+    <header>
+        <nav style="font-size: x-large;">
+            <a href="" style="color: blue; text-decoration: none;"><img src="Media/logo-composer-transparent.png" alt="image"
+                 height="40px" width="30px">Home|</a>
+            <a href="" style="color: black; text-decoration: none;">Getting Started|</a>
+            <a href="" style="color: blue; text-decoration: none;">Download|</a>
+            <a href="" style="color: blue; text-decoration: none;">Documentation|</a>
+            <a href="" style="color: blue; text-decoration: none;">Browse Packages</a>
+        </nav>
+
+         <button style="margin-top: 40px; float: right;">Search</button>
+    </header>
+    <ol style="color: blue;margin-top: 50px ;">
+        <li style="margin-bottom: 10px;">Dependancy management</li>
+        <li style="margin-bottom: 10px;">System Requirements</li>
+        <li style="margin-bottom: 10px;">Installation - Linux/ Unix/ macOS</li>
+        <ol>
+            <li style="margin-bottom: 10px;">Downloading the Composer Executable</li>
+            <ol>
+                <li style="margin-bottom: 10px;">Locally</li>
+                <li style="margin-bottom: 10px;">Globally</li>
+            </ol>
+        </ol>
+        <li style="margin-bottom: 10px;">Installation - Windows</li>
+        <ol>
+            <li style="margin-bottom: 10px;">Using the Installer</li>
+            <li style="margin-bottom: 10px;">Manual Installation</li>
+        </ol>
+        <li style="margin-bottom: 10px;">Docker Image</li>
+        <li style="margin-bottom: 10px;">Using Composer</li>
+    </ol>
+    <h2>Introduction #</h2>
+    <p>Composer is a tool for dependency management in PHP. It allows you to declare the libraries your project depends on and it will manage (install/update) them for you.</p>
+    <h2>Dependency management #</h2>
+    <p>Composer is not a package manager in the same sense as Yum or Apt are. Yes, it deals with "packages" or libraries, but it manages them on a per-project basis,
+        installing them in a directory (e.g vendor) inside your project. By default, it does not install anything globally.
+        Thus, it is a dependancy manager. It does however support a "global" project for convenience via the
+        <a href="https://getcomposer.org/doc/03-cli.md#global" style="text-decoration: none;">global</a> command.
+        
+    </p>
+    <p>This idea is not a new and Composer is strongly inspired by node's <a href="https://nodejs.org/en/" style="text-decoration: none;">npm</a> and ruby's <a href="https://bundler.io/" style="text-decoration: none;">bundler</a>.</p>
+    <p>Suppose:
+        <ol>
+            <li>You have a project that depends on a number of libraries.</li>
+            <li>Some of those libraries depends on other libraries.</li>
+        </ol>
+    </p>
+    <p>Composer:
+        <ol>
+            <li>Enables you to declare the libraries you depend on.</li>
+            <li>Finds out which versions of which packages can and need to be be installed, and installs them (meaning it downloads them into your project).</li>
+            <li>You can update all your dependencies in one command.</li>
+        </ol>
+    </p>
+    <p>See the <a href="https://getcomposer.org/doc/01-basic-usage.md" style="text-decoration: none;">Basic usage</a> chapter for more details on declaring dependencies.</p>
+    <h2>Systems Requirements #</h2>
+    <p>Composer in its latest version requires PHP 7.2.5 to run. A long-term-support version (2.2.x) still offers support for PHP 5.3.2+ 
+        in case you are stuck with a legacy PHP version. A few sensitive php settings and compile flags are also required, but when using
+         the installer you will be warned about any incompatibilities.</p>
+    <p>Composer needs several supporting applications to work effectively, making the process of handling package dependencies
+         more efficient. For decompressing files, Composer relies on tools like 7z (or 7zz), gzip, tar, unrar, unzip and xz. 
+         As for version control systems, Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion, 
+         thereby ensuring the application's smooth operation and management of library repositories. Before using Composer, 
+         ensure that these dependencies are correctly installed on your system.</p>
+    <p>Composer is multi-platform and we strive to make it run equally well on Windows, Linux and macOS.</p>
+    <h2>Installation - Linux/Unix/macOS #</h2>
+    <h3>Downloading the Composer Executable #</h3>
+    <p>Composer offers a convenient installer that you can execute directly from the command line. 
+        Feel free to download this file or review it on GitHub if you wish to know more about the inner workings of the installer. The source is plain PHP.</p>
+
+    <p>There are, in short, two ways to install Composer. 
+        Locally as part of your project, or globally as a system wide executable.</p>
+        <h4>Locally #</h4>
+        <p>
+            To install Composer locally, run the installer in your project directory. See the Download page for instructions.
+        </p>
+        <p>
+            The installer will check a few PHP settings and then download <code>composer.phar</code> to your working directory. 
+            This file is the Composer binary. It is a PHAR (PHP archive),
+             which is an archive format for PHP which can be run on the command line, amongst other things.
+        </p>
+        <p>Now run php <code>composer.phar</code> in order to run Composer.</p>
+        <p>
+            You can install Composer to a specific directory by using the <code>--install-dir</code> option and additionally (re)name it as well using the <code>--filename</code> option. 
+            When running the installer when following the <a href="#dowloadpage" style="text-decoration: none;">Download page</a> instructions add the following parameters:
+        </p>
+        <pre style="background-color: rgb(213, 202, 202); padding: 20px; border-radius: 0px; width: 850px;">php composer-setup.php --install-dir=bin --filename=composer</pre>
+        <p>Now run <code>bin/composer</code> in order to run Composer.</p>
+        <h4>Globally #</h4>
+        <p>
+            You can place the Composer PHAR anywhere you wish. If you put it in a directory that is part of your <code>PATH</code>
+            you can access it globally. On Unix systems you can even make it executable and invoke it without directly using the php interpreter.
+        </p>
+        <p>
+            After running the installer following <a href="#dowloadpageinstructions" style="text-decoration: none;"> the download page instructions </a> 
+            you can run this to move composer.phar to a directory that is in your path:
+        </p>
+        <pre style="background-color: rgb(213, 202, 202); padding: 20px; border-radius: 0px; width: 850px;">mv composer.phar /usr/local/bin/composer</pre>
+        <p>If you like to install it only for your user and avoid requiring root permissions, you can use <code>~/.local/bin</code> instead which 
+            is available by default on some Linux distributions.</p>
+        <pre style="background-color: rgb(228, 223, 246); padding: 5px;width:fit-content; font-family: sans-serif;">
+         <b style="margin-bottom: 2px;">Note:</b> If the above fails due to permissions, you may need to run it again with <code>sudo</code>. <br>
+         <b>Note:</b> On some versions of macOS the /usr directory does not exist by default. <br style="margin-top:10px;"> 
+            If you receive the error "/usr/local/bin/composer: No such file or directory" then you must create the directory manually before proceeding:
+        </pre>
+    </body>
+</html>
